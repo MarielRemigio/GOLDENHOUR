@@ -1,0 +1,317 @@
+/* --- Staff/StaffDashboard.css --- */
+/* Matches Admin layout design perfectly */
+
+:root {
+  --bg-brown-dark: #1a110a;
+  --sidebar-brown: linear-gradient(180deg, #a67c52 0%, #8f6a44 100%);
+  --cream-accent: #fdf6ec;
+  --dark-text: #2d1e17;
+  --card-bg: #fde6d5;
+  --border-dark: #1a110a;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Times New Roman', serif;
+}
+
+/* --- MAIN LAYOUT --- */
+.staff-layout {
+  display: flex;
+  height: 100vh;
+  width: 100%;
+    background-image: 
+    /* Cafe background image */
+    url('C:\Users\marielrmg\OneDrive\Desktop\GoldenHour\src\admin\bg1.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+/* --- LOGO CIRCLE --- */
+.logo-circle {
+  width: 140px;
+  height: 140px;
+  background-color: #2e1e12;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 20px auto;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.4),
+    0 0 0 4px rgba(255, 255, 255, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.2s;
+  font-size: 2.5rem;
+}
+
+.logo-circle:hover {
+  transform: scale(1.03);
+}
+
+/* --- SIDEBAR --- */
+.staff-sidebar {
+  width: 280px;
+  min-width: 280px;
+  background: var(--sidebar-brown);
+  display: flex;
+  flex-direction: column;
+  padding: 40px 20px;
+  border-right: 2px solid #392d1f;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4);
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.sidebar-brand {
+  color: var(--cream-accent);
+  text-align: center;
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* --- NAVIGATION --- */
+.staff-nav {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nav-item {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 14px 18px;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: var(--dark-text);
+  cursor: pointer;
+  border-radius: 12px;
+  transition: all 0.25s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+  font-weight: 500;
+}
+
+.nav-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.nav-item:hover::before {
+  left: 100%;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  color: var(--bg-brown-dark);
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(255,255,255,0.4), rgba(255,255,255,0.2));
+  font-weight: 700;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  color: var(--bg-brown-dark);
+}
+
+/* --- LOGOUT SECTION --- */
+.logout-section {
+  margin-top: auto;
+  padding-top: 24px;
+  width: 100%;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 20px;
+}
+
+.logout-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #8b0000 0%, #a50000 50%, #7a0000 100%);
+  color: #fff;
+  border: none;
+  padding: 16px 20px;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 4px 12px rgba(139, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.logout-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.3) 50%, 
+    transparent 100%
+  );
+  transition: left 0.6s ease;
+}
+
+.logout-btn:hover::before {
+  left: 100%;
+}
+
+.logout-btn:hover {
+  background: linear-gradient(135deg, #a50000 0%, #c20000 50%, #9a0000 100%);
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 25px rgba(139, 0, 0, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.logout-btn:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 
+    0 2px 8px rgba(139, 0, 0, 0.4),
+    inset 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+/* --- CONTENT CARDS --- */
+.staff-welcome {
+  background: rgba(253, 230, 213, 0.95);
+  backdrop-filter: blur(10px);
+  border: 3px solid var(--border-dark);
+  border-radius: 24px;
+  padding: 60px 80px;
+  text-align: center;
+  max-width: 600px;
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.staff-welcome h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: var(--border-dark);
+  margin-bottom: 20px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  letter-spacing: 2px;
+}
+
+.staff-welcome p {
+  font-size: 1.3rem;
+  color: #4a3427;
+  line-height: 1.6;
+  font-weight: 500;
+  margin-bottom: 30px;
+}
+
+.role-badge {
+  display: inline-block;
+  background: linear-gradient(135deg, #a67c52, #8f6a44);
+  color: white;
+  padding: 12px 32px;
+  border-radius: 50px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: 0 6px 20px rgba(166, 124, 82, 0.4);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+  .staff-sidebar {
+    width: 260px;
+    padding: 30px 16px;
+  }
+  
+  .staff-welcome {
+    padding: 40px 30px;
+    margin: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .staff-layout {
+    flex-direction: column;
+  }
+  
+  .staff-sidebar {
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 20px;
+    justify-content: center;
+    gap: 16px;
+  }
+  
+  .staff-nav {
+    flex-direction: row;
+    gap: 8px;
+  }
+  
+  .nav-item {
+    font-size: 1rem;
+    padding: 12px 16px;
+    flex: 1;
+    min-width: 120px;
+  }
+  
+  .logout-section {
+    margin-top: 12px;
+    padding-top: 12px;
+  }
+}
+
+/* --- Accessibility --- */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

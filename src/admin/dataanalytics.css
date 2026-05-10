@@ -1,0 +1,183 @@
+/* ============================================
+   dataanalytics.css
+   Theme: Studio Brown & Beige
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+/* ===== LAYOUT ===== */
+.studio-layout {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  background-color: #f5e6be;
+  overflow: hidden; /* Prevents the entire page from scrolling */
+}
+
+/* ===== SIDEBAR ===== */
+.studio-sidebar {
+  width: 260px;
+  min-width: 260px;
+  background-color: #a67c52;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 0;
+  flex-shrink: 0;
+}
+
+.sidebar-logo-circle {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+
+
+.sidebar-brand {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.studio-nav-item {
+  display: flex;
+  align-items: center;
+  padding: 15px 30px;
+  gap: 15px;
+  color: rgba(43, 29, 29, 0.7);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.studio-nav-item svg { font-size: 1.4rem; }
+
+.studio-nav-item.active {
+  background-color: #c4b49c;
+  color: #2b1d1d;
+  font-weight: 800;
+  border-radius: 12px;
+  margin: 0 15px;
+}
+
+.studio-nav-item:hover:not(.active) {
+  color: #2b1d1d;
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* ===== MAIN AREA ===== */
+.studio-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden; /* Child body handles the scroll */
+}
+
+/* ===== STICKY HEADER ===== */
+.header-strip {
+  background-color: #a67c52;
+  height: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 2px solid #000;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-strip h1 {
+  font-family: 'Times New Roman', serif;
+  font-size: 36px;
+  font-weight: bold;
+  text-transform: uppercase;
+  color: #fff;
+  letter-spacing: 2px;
+}
+
+/* ===== ANALYTICS BODY (Scroll Container) ===== */
+.analytics-body {
+  flex: 1;
+  min-height: 0;      /* Allows container to shrink and enable scrolling */
+  overflow-y: auto;   /* Internal scroll enabled */
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  background-color: #f5e6be;
+}
+
+.analytics-loading {
+  padding: 60px;
+  text-align: center;
+  font-size: 1.2rem;
+  color: #7a5c3a;
+  font-weight: 600;
+}
+
+/* ===== TABLE CARDS ===== */
+.table-card {
+  background-color: #fff8ed;
+  border: 2px solid #c4a06a;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  height: auto;       /* Ensures the card expands with rows */
+  flex-shrink: 0;     /* Prevents card from collapsing */
+}
+
+.table-card-header {
+  background-color: #dfb87d;
+  padding: 14px 20px;
+  border-bottom: 2px solid #c4a06a;
+}
+
+.table-card-header h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #2b1d1d;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ===== TABLE STYLES ===== */
+.analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.analytics-table thead th {
+  background-color: #f0d8a8;
+  padding: 14px 20px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-align: center;
+  color: #2b1d1d;
+  border-bottom: 2px solid #c4a06a;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.analytics-table tbody td {
+  padding: 16px 20px;
+  text-align: center;
+  border-bottom: 1px solid #e0c898;
+  font-size: 1rem;
+  color: #3a2a1a;
+}
+
+.analytics-table tbody tr:last-child td { border-bottom: none; }
+.analytics-table tbody tr:hover { background-color: #fdf0d5; }
+
+.profit-text { color: #2e7d32; font-weight: 700; }
+.no-data { color: #9e9e9e; font-style: italic; padding: 24px !important; }

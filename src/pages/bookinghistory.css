@@ -1,0 +1,282 @@
+/* --- Container --- */
+.history-board-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1px;
+    box-sizing: border-box;
+}
+
+/* --- Board Frame --- */
+.history-frame {
+    background-color: #2D1B14;
+    width: 100%;
+    max-width: 2100px;
+    height: 90vh;
+    border-radius: 1px;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    padding: 10px 20px 20px;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.55),
+        0 4px 16px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* --- Title Bar --- */
+.history-title-bar h2 {
+    color: #F5E6CA;
+    font-family: 'Times New Roman', serif;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 18px;
+    letter-spacing: 0.04em;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* --- List Content Area --- */
+.history-list-content {
+    background-color: #fdf7ef;
+    flex: 1;
+    overflow-y: auto;
+    border-radius: 10px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Scrollbar */
+.history-list-content::-webkit-scrollbar { width: 7px; }
+.history-list-content::-webkit-scrollbar-track { background: transparent; }
+.history-list-content::-webkit-scrollbar-thumb {
+    background: #c4a882;
+    border-radius: 10px;
+}
+
+/* --- List Items --- */
+.history-list-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 22px;
+    border-bottom: 1px solid #ede5d8;
+    font-family: 'Times New Roman', serif;
+    color: #2D1B14;
+    transition: background-color 0.15s;
+}
+
+.history-list-item:last-child {
+    border-bottom: none;
+}
+
+.history-list-item:hover {
+    background-color: #faf0e0;
+}
+
+.status-icon-area {
+    font-size: 1.9rem;
+    margin-right: 16px;
+    flex-shrink: 0;
+}
+
+.status-details-area {
+    flex: 1;
+    display: flex;
+    gap: 30px;
+}
+
+/* --- View Button --- */
+.view-action-btn {
+    background-color: #2D1B14;
+    color: #F5E6CA;
+    border: none;
+    padding: 7px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Times New Roman', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    transition: background-color 0.18s, transform 0.12s;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.view-action-btn:hover {
+    background-color: #4a2c1e;
+    transform: translateY(-1px);
+}
+
+.view-action-btn:active {
+    transform: scale(0.96);
+}
+
+/* --- Back Button --- */
+.board-back-btn {
+    position: absolute;
+    bottom: 16px;
+    left: 20px;
+    background: #F5E6CA;
+    border: none;
+    font-size: 1.4rem;
+    color: #2D1B14;
+    cursor: pointer;
+    border-radius: 50%;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.18s, transform 0.15s;
+}
+
+.board-back-btn:hover {
+    background-color: #fff;
+    transform: scale(1.08);
+}
+
+.board-back-btn:active {
+    transform: scale(0.94);
+}
+
+/* --- Receipt Modal Overlay --- */
+.receipt-overlay-fullscreen {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+/* --- Receipt Paper --- */
+.receipt-paper-box {
+    background: #fff;
+    padding: 50px;
+    width: 90%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow-y: auto;
+    color: #000;
+    font-family: 'Courier New', monospace;
+    border-radius: 12px;
+    box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.45),
+        0 4px 16px rgba(0, 0, 0, 0.2);
+    animation: receiptPop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes receiptPop {
+    from { opacity: 0; transform: scale(0.9) translateY(12px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Receipt scrollbar */
+.receipt-paper-box::-webkit-scrollbar { width: 6px; }
+.receipt-paper-box::-webkit-scrollbar-thumb {
+    background: #c4a882;
+    border-radius: 10px;
+}
+
+/* --- Receipt Name Block --- */
+.receipt-name-block {
+    font-size: 2.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    width: 220px;
+    line-height: 0.9;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #000;
+    padding-bottom: 10px;
+}
+
+.receipt-header-grid {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+/* --- Receipt Table --- */
+.receipt-item-table {
+    width: 100%;
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+    margin: 20px 0;
+}
+
+.receipt-item-table th {
+    text-align: left;
+    padding: 10px 0;
+}
+
+.receipt-item-table td {
+    padding: 15px 0;
+}
+
+.text-right { text-align: right; }
+
+.receipt-grand-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border-bottom: 2px solid #000;
+    padding: 15px 0;
+    margin-bottom: 20px;
+}
+
+/* --- Receipt Modal Controls --- */
+.receipt-modal-controls {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.btn-print {
+    flex: 2;
+    background: #2D1B14;
+    color: #F5E6CA;
+    border: none;
+    padding: 13px;
+    cursor: pointer;
+    font-family: 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 8px;
+    letter-spacing: 0.04em;
+    transition: background-color 0.18s, transform 0.12s;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-print:hover { background-color: #4a2c1e; }
+.btn-print:active { transform: scale(0.97); }
+
+.btn-close-red {
+    flex: 1;
+    background: #c0392b;
+    color: white;
+    border: none;
+    padding: 13px;
+    cursor: pointer;
+    font-family: 'Times New Roman', serif;
+    font-weight: bold;
+    font-size: 1rem;
+    border-radius: 8px;
+    letter-spacing: 0.04em;
+    transition: background-color 0.18s, transform 0.12s;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+.btn-close-red:hover { background-color: #a93226; }
+.btn-close-red:active { transform: scale(0.97); }
+
+@media print {
+    .no-print { display: none !important; }
+}

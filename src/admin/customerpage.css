@@ -1,0 +1,49 @@
+
+/* ── Customer body ── */
+.customer-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.customer-body::-webkit-scrollbar { width: 5px; }
+.customer-body::-webkit-scrollbar-track { background: #12100a; }
+.customer-body::-webkit-scrollbar-thumb { background: #3d3018; border-radius: 6px; }
+.customer-body::-webkit-scrollbar-thumb:hover { background: #8b7040; }
+
+/* ── Sub-tab bar ── */
+.subtab-bar {
+  display: flex;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.subtab-btn {
+  padding: 8px 22px;
+  border: 0.5px solid #3d3018;
+  border-radius: 8px;
+  background: transparent;
+  color: #7a6040;
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.subtab-btn:hover {
+  border-color: #a67c52;
+  color: #d4a870;
+  background: rgba(166, 124, 82, 0.1);
+}
+
+.subtab-active {
+  background: rgba(166, 124, 82, 0.18);
+  border-color: #a67c52;
+  color: #000000;
+}

@@ -1,0 +1,28 @@
+/* PaymentModal.css */
+.payment-container {
+  border: 1px solid #ddd;
+  padding: 20px;
+  border-radius: 8px;
+  text-align: center;
+  background-color: #f9f9f9;
+}
+
+.gcash-btn {
+  background-color: #007bff; /* GCash Blue-ish */
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.gcash-btn:hover {
+  background-color: #0056b3;
+}
+
+.gcash-btn:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}

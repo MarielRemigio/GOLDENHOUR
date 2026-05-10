@@ -1,0 +1,802 @@
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* ══════════════════════════════════════════
+   1. ROOT VARIABLES
+══════════════════════════════════════════ */
+:root {
+  --bark:        #3d2b1f;
+  --bark-mid:    #5d4037;
+  --bark-light:  #8d7b68;
+  --cream:       #fdf6ec;
+  --cream-dark:  #f0e0c4;
+  --tan:         #e8d5b0;
+  --gold:        #c8923a;
+  --gold-soft:   #f0d49a;
+  --white:       #ffffff;
+  --red:         #c0392b;
+  --green:       #27ae60;
+  --shadow-lg:   0 20px 50px rgba(0,0,0,0.28);
+  --shadow-sm:   0 4px 16px rgba(0,0,0,0.10);
+  --radius-pill: 50px;
+  --radius-card: 28px;
+  --radius-md:   16px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', sans-serif;
+  --transition:   all 0.22s ease;
+}
+
+/* ══════════════════════════════════════════
+   2. PAGE WRAPPER
+══════════════════════════════════════════ */
+.booking-main-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 2000px;
+  min-height: 100vh;
+  padding: 32px 20px 48px;
+  background:
+    linear-gradient(160deg, rgba(61,43,31,0.72) 0%, rgba(93,64,55,0.55) 100%),
+    #c8a07a;
+  font-family: var(--font-body);
+  box-sizing: border-box;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Subtle grain overlay */
+.booking-main-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ══════════════════════════════════════════
+   3. BOOKING HEADER (step indicator area)
+══════════════════════════════════════════ */
+.booking-header {
+  width: 100%;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 20px;
+}
+
+/* Brand title above steps */
+.booking-header-title {
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--gold-soft);
+  letter-spacing: 3px;
+  text-align: center;
+  margin: 0 0 18px;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+}
+
+/* ══════════════════════════════════════════
+   4. STEP INDICATOR
+══════════════════════════════════════════ */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 8px;
+}
+
+.step-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(240,212,154,0.45);
+  background: rgba(255,255,255,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(240,212,154,0.6);
+  transition: var(--transition);
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-body);
+}
+.step-dot.active {
+  border-color: var(--gold-soft);
+  background: var(--bark);
+  color: var(--gold-soft);
+  box-shadow: 0 0 0 5px rgba(240,212,154,0.18);
+}
+.step-dot.current {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--bark);
+  box-shadow: 0 0 0 6px rgba(200,146,58,0.22);
+}
+
+.step-line {
+  width: 72px;
+  height: 2px;
+  background: rgba(240,212,154,0.2);
+  transition: var(--transition);
+}
+.step-line.filled {
+  background: var(--gold);
+}
+
+.step-label {
+  text-align: center;
+  color: rgba(240,212,154,0.75);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════════
+   5. FORM WRAPPER (the card)
+══════════════════════════════════════════ */
+.booking-form-wrapper {
+  width: 100%;
+  max-width: 760px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ══════════════════════════════════════════
+   6. BOOKING GRID FORM  (Step 1 & 2)
+══════════════════════════════════════════ */
+.booking-grid-form {
+  background: var(--cream);
+  border-radius: var(--radius-card);
+  padding: 32px 36px 36px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(200,146,58,0.15);
+}
+
+/* Two-column layout for Step 1 fields */
+.booking-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 28px;
+}
+
+/* ══════════════════════════════════════════
+   7. INPUT GROUPS
+══════════════════════════════════════════ */
+.pill-input-group {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.pill-input-group label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--bark-light);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  margin-left: 4px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.required-star {
+  color: var(--red);
+  margin-left: 2px;
+  font-size: 12px;
+}
+
+.pill-input-group input,
+.pill-input-group select,
+.datepicker-input {
+  width: 100%;
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #e0d0be;
+  background: var(--white);
+  font-size: 14px;
+  color: var(--bark);
+  outline: none;
+  box-sizing: border-box;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  font-family: var(--font-body);
+  transition: var(--transition);
+}
+
+.pill-input-group input::placeholder { color: #bfab96; }
+
+.pill-input-group input:focus,
+.pill-input-group select:focus,
+.datepicker-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(200,146,58,0.14);
+}
+
+/* Select styling */
+.select-wrapper { position: relative; }
+.pill-input-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 44px;
+  cursor: pointer;
+}
+.select-icon {
+  position: absolute;
+  right: 18px;
+  bottom: 13px;
+  color: var(--bark-light);
+  pointer-events: none;
+  font-size: 11px;
+}
+
+/* Field errors */
+.field-error {
+  font-size: 11px;
+  color: var(--red);
+  margin-top: 5px;
+  margin-left: 14px;
+  font-weight: 600;
+}
+
+/* Disabled booking banner */
+.booking-disabled-banner {
+  background: rgba(192,57,43,0.08);
+  border: 1.5px solid rgba(192,57,43,0.3);
+  border-radius: var(--radius-md);
+  padding: 12px 20px;
+  font-size: 13px;
+  color: var(--red);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  grid-column: 1 / -1;
+}
+
+/* ══════════════════════════════════════════
+   8. DATE PICKER OVERRIDES
+══════════════════════════════════════════ */
+.react-datepicker-wrapper        { width: 100%; }
+.react-datepicker__input-container input { width: 100% !important; }
+.react-datepicker {
+  font-family: var(--font-body) !important;
+  border-radius: 16px !important;
+  border: none !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.18) !important;
+}
+.react-datepicker__header {
+  background: var(--bark) !important;
+  border-radius: 16px 16px 0 0 !important;
+  border: none !important;
+  padding-top: 12px !important;
+}
+.react-datepicker__current-month,
+.react-datepicker__day-name       { color: var(--gold-soft) !important; }
+.react-datepicker__day--selected  { background: var(--bark) !important; border-radius: 50% !important; }
+.react-datepicker__day:hover      { background: var(--cream-dark) !important; border-radius: 50% !important; }
+.react-datepicker__day--disabled  { color: #ccc !important; }
+.react-datepicker__navigation-icon::before { border-color: var(--gold-soft) !important; }
+
+/* ══════════════════════════════════════════
+   9. CUSTOM TIME DROPDOWN
+══════════════════════════════════════════ */
+.custom-time-select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid #e0d0be;
+  cursor: pointer;
+  font-size: 14px;
+  color: var(--bark);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: var(--transition);
+  font-family: var(--font-body);
+  min-height: 44px;
+}
+.custom-time-select:hover  { border-color: var(--gold); }
+.custom-time-select.disabled {
+  background: #f5f0ea;
+  color: #bfab96;
+  cursor: not-allowed;
+  border-color: #e0d0be;
+}
+.custom-time-select svg { color: var(--bark-light); font-size: 11px; flex-shrink: 0; }
+
+/* ── Selected time text inside the trigger ── */
+.custom-time-select span {
+  color: var(--bark);
+  font-size: 14px;
+  font-weight: 500;
+  font-family: var(--font-body);
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+    
+}
+/* Placeholder state (no time selected yet) */
+.custom-time-select span:empty::before,
+.custom-time-select.placeholder span {
+  color: #bfab96;
+  font-weight: 400;
+}
+/* When a time IS selected — gold border to confirm selection */
+.custom-time-select.has-value {
+  border-color: var(--gold);
+  background: #fffdf8;
+}
+
+.time-dropdown {
+  position: absolute;
+ 
+  width: 100%;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+  z-index: 300;
+  overflow: hidden;
+  border: 1px solid #e8ddd0;
+  max-height: 640px;
+  overflow-y: auto;
+}
+
+.time-option {
+  padding: 12px 20px;
+  font-size: 13.5px;
+  color: var(--bark);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background 0.15s;
+  font-family: var(--font-body);
+  border-bottom: 1px solid #f5ede0;
+}
+.time-option:last-child { border-bottom: none; }
+.time-option:hover:not(.disabled) { background: var(--cream); }
+.time-option.selected  { background: var(--cream-dark); font-weight: 600; }
+.time-option.disabled  {
+  color: #c0b0a0;
+  cursor: not-allowed;
+  background: #faf7f3;
+}
+
+/* Slot tags */
+.slot-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+.slot-tag.booked   { background: #fdecea; color: var(--red); }
+.slot-tag.blocked  { background: #fff8e1; color: #b45309; }
+.slot-tag.past     { background: #f0f0f0; color: #888; }
+
+/* ══════════════════════════════════════════
+   10. TERMS CHECKBOX
+══════════════════════════════════════════ */
+.terms-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: #6b5240;
+  cursor: pointer;
+  line-height: 1.6;
+  margin-top: 2px;
+}
+.terms-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 3px;
+  accent-color: var(--bark);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.terms-link {
+  color: var(--gold);
+  text-decoration: underline;
+  font-weight: 600;
+  cursor: pointer;
+}
+.terms-link:hover { color: var(--bark); }
+
+/* ══════════════════════════════════════════
+   11. BUTTONS
+══════════════════════════════════════════ */
+.button-full-width {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.pill-next-btn {
+  background: var(--bark);
+  color: var(--gold-soft);
+  border: none;
+  padding: 14px 60px;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+  font-family: var(--font-body);
+  box-shadow: 0 6px 20px rgba(61,43,31,0.30);
+}
+.pill-next-btn:hover:not(:disabled) {
+  background: var(--bark-mid);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(61,43,31,0.38);
+}
+.pill-next-btn:active { transform: translateY(0); }
+.pill-next-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.back-arrow-btn {
+  background: none;
+  border: none;
+  color: var(--bark-light);
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--font-body);
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  margin-bottom: 4px;
+}
+.back-arrow-btn:hover { color: var(--bark); }
+
+/* ══════════════════════════════════════════
+   12. STEP 2 — PAYMENT SPECIFIC
+══════════════════════════════════════════ */
+.payment-info-banner {
+  background: rgba(61,43,31,0.06);
+  border: 1.5px dashed var(--bark-light);
+  border-radius: var(--radius-md);
+  padding: 12px 20px;
+  font-size: 13px;
+  color: var(--bark);
+  text-align: center;
+  line-height: 1.6;
+}
+.payment-info-banner b { color: var(--bark); }
+
+.amount-preview-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, var(--bark) 0%, var(--bark-mid) 100%);
+  color: var(--gold-soft);
+  border-radius: var(--radius-md);
+  padding: 16px 24px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.amount-preview-box strong {
+  font-size: 24px;
+  font-weight: 700;
+  font-family: var(--font-display);
+  color: var(--gold-soft);
+}
+
+/* Payment fields grid */
+.payment-full-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 28px;
+}
+/* These span both columns */
+.payment-full-col > .select-wrapper,
+.payment-full-col > .amount-preview-box,
+.payment-full-col > .terms-checkbox {
+  grid-column: 1 / -1;
+}
+
+/* ══════════════════════════════════════════
+   13. STEP 3 — RECEIPT REVIEW
+══════════════════════════════════════════ */
+.receipt-review-box {
+  background: var(--cream);
+  border-radius: var(--radius-card);
+  padding: 32px 36px;
+  box-shadow: var(--shadow-lg);
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid rgba(200,146,58,0.15);
+}
+
+.review-title {
+  text-align: center;
+  color: var(--bark);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 24px;
+  letter-spacing: 0.5px;
+}
+
+/* Receipt Card */
+.receipt-card {
+  border: 2px dashed var(--tan);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  margin-bottom: 24px;
+  background: var(--white);
+}
+
+.receipt-ref-banner {
+  background: linear-gradient(135deg, var(--bark) 0%, var(--bark-mid) 100%);
+  color: var(--gold-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+.receipt-ref-banner strong {
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  font-family: 'Courier New', monospace;
+  color: var(--gold-soft);
+}
+
+.receipt-summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 24px;
+}
+.summary-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.summary-col:first-child {
+  border-right: 1px solid #f0e4d0;
+  padding-right: 24px;
+}
+.summary-col:last-child { padding-left: 24px; }
+
+.summary-col p {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+.receipt-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--bark-light);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 2px;
+}
+.receipt-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--bark);
+}
+.receipt-amount {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--green);
+  font-family: var(--font-display);
+}
+
+/* Review action buttons */
+.review-action-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.edit-btn {
+  flex: 1;
+  padding: 13px 20px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--tan);
+  background: var(--cream-dark);
+  color: var(--bark);
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+.edit-btn:hover { background: var(--tan); border-color: var(--bark-light); }
+
+.confirm-final-btn {
+  flex: 1.6;
+  padding: 13px 20px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--green);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  font-family: var(--font-body);
+  letter-spacing: 0.5px;
+  box-shadow: 0 5px 16px rgba(39,174,96,0.32);
+  transition: var(--transition);
+}
+.confirm-final-btn:hover {
+  background: #219653;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(39,174,96,0.4);
+}
+
+/* Edit mode */
+.edit-mode-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.edit-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 28px;
+}
+.edit-note {
+  font-size: 12.5px;
+  color: #9a7050;
+  background: rgba(200,146,58,0.09);
+  border-radius: 10px;
+  padding: 12px 18px;
+  line-height: 1.7;
+  border-left: 3px solid var(--gold);
+}
+
+/* ══════════════════════════════════════════
+   14. MODALS
+══════════════════════════════════════════ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20,10,5,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.terms-modal-box {
+  background: var(--cream);
+  padding: 40px 36px;
+  border-radius: var(--radius-card);
+  width: 480px;
+  max-width: 94vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  text-align: center;
+  box-shadow: 0 28px 70px rgba(0,0,0,0.45);
+  animation: modalPop 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 1px solid rgba(200,146,58,0.18);
+}
+.terms-modal-box::-webkit-scrollbar { width: 5px; }
+.terms-modal-box::-webkit-scrollbar-thumb { background: var(--tan); border-radius: 10px; }
+
+@keyframes modalPop {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+.terms-title {
+  color: var(--bark);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 16px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--tan);
+}
+
+.terms-content {
+  text-align: left;
+  color: #6b5240;
+  font-size: 13.5px;
+  line-height: 1.75;
+  margin-bottom: 24px;
+  max-height: 270px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.terms-content::-webkit-scrollbar { width: 4px; }
+.terms-content::-webkit-scrollbar-thumb { background: var(--tan); border-radius: 8px; }
+.terms-content p { margin: 10px 0; }
+.terms-content b { color: var(--bark); }
+
+.modal-icon {
+  font-size: 54px;
+  margin-bottom: 14px;
+  display: block;
+}
+.modal-icon.success-icon { color: var(--green); }
+.modal-icon.error-icon   { color: var(--red); }
+
+.confirm-payment-details {
+  text-align: left;
+  background: rgba(240,212,154,0.25);
+  border: 1px solid rgba(200,146,58,0.2);
+  border-radius: var(--radius-md);
+  padding: 16px 20px;
+  margin-bottom: 22px;
+}
+.confirm-payment-details p {
+  margin: 8px 0;
+  font-size: 14px;
+  color: var(--bark);
+}
+.confirm-payment-details b { color: var(--bark-mid); }
+
+.modal-btn-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.modal-btn-row .pill-next-btn { flex: 1.4; padding: 13px 20px; }
+.modal-btn-row .edit-btn      { flex: 1; }
+
+/* ══════════════════════════════════════════
+   15. RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 640px) {
+  .booking-main-container    { padding: 20px 12px 40px; }
+  .booking-grid-form         { padding: 22px 18px 26px; }
+  .booking-fields-grid       { grid-template-columns: 1fr; }
+  .payment-full-col          { grid-template-columns: 1fr; }
+  .payment-full-col > .select-wrapper,
+  .payment-full-col > .amount-preview-box,
+  .payment-full-col > .terms-checkbox { grid-column: 1 / -1; }
+  .edit-grid                 { grid-template-columns: 1fr; }
+  .receipt-summary-grid      { grid-template-columns: 1fr; }
+  .summary-col:first-child   { border-right: none; border-bottom: 1px solid #f0e4d0; padding-right: 0; padding-bottom: 16px; }
+  .summary-col:last-child    { padding-left: 0; padding-top: 16px; }
+  .receipt-review-box        { padding: 22px 18px; }
+  .review-action-buttons     { flex-direction: column; }
+  .step-line                 { width: 44px; }
+  .pill-next-btn             { padding: 13px 40px; font-size: 13px; }
+  .booking-header-title      { font-size: 26px; }
+}
+
+@media (max-width: 480px) {
+  .terms-modal-box           { padding: 28px 20px; }
+  .modal-btn-row             { flex-direction: column; }
+}

@@ -1,0 +1,303 @@
+/* ── Container ── */
+.account-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+/* ── Main Card ── */
+.account-box {
+  background-color: #ffefdbe5;
+  border-radius: 40px;
+  width: 85%;
+  max-width: 900px;
+  padding: 50px 100px 70px;
+  position: relative;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.18),
+    0 4px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ── Page Heading ── */
+.account-heading {
+  margin-bottom: 30px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.963);
+}
+
+.account-heading-label {
+  font-family: 'Times New Roman', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #000000;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* ── Form ── */
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Animate confirm password field sliding in */
+.field-group--animate {
+  animation: slideDown 0.22s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Labels ── */
+.field-group label {
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-left: 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.locked-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.85);
+  padding: 2px 8px;
+  border-radius: 50px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ── Inputs ── */
+.pill-input-field {
+  background-color: #F1F6F8;
+  border: 1.5px solid transparent;
+  border-radius: 50px;
+  padding: 13px 25px;
+  font-size: 1rem;
+  color: #333;
+  width: 100%;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.pill-input-field:focus {
+  border-color: rgba(100, 80, 60, 0.4);
+  box-shadow: 0 0 0 3px rgba(178, 166, 150, 0.35);
+  background-color: #fff;
+}
+
+.pill-input-field::placeholder {
+  color: #aab4bb;
+  font-size: 0.95rem;
+}
+
+/* Disabled active fields (not locked) */
+.pill-input-field.disabled-field {
+  background-color: rgba(241, 246, 248, 0.75);
+  color: #555;
+  cursor: default;
+}
+
+/* Permanently locked field (email) */
+.locked-field {
+  background-color: rgba(220, 228, 232, 0.6);
+  color: #777;
+  cursor: not-allowed;
+  font-style: italic;
+}
+
+/* ── Password Wrapper ── */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.eye-trigger {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  color: #6B7A82;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s;
+}
+
+.eye-trigger:hover {
+  color: #3A4A52;
+}
+
+/* ── Action Button ── */
+.btn-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.action-toggle-btn {
+  background-color: #FFFFFF;
+  color: #1A1A1A;
+  border: none;
+  border-radius: 50px;
+  padding: 11px 90px;
+  font-size: 1.4rem;
+  font-family: 'Times New Roman', serif;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.12),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+  transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+  letter-spacing: 0.01em;
+}
+
+.action-toggle-btn:hover {
+  background-color: #F5F0EB;
+  box-shadow:
+    0 6px 20px rgba(0, 0, 0, 0.16),
+    0 2px 6px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.action-toggle-btn:active {
+  transform: scale(0.97) translateY(0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Save variant — slightly darker to signal action */
+.action-toggle-btn--save {
+  background-color: #EDE8E2;
+  color: #2A1F17;
+}
+
+.action-toggle-btn--save:hover {
+  background-color: #E0D8CE;
+}
+
+/* ── Back Button ── */
+.back-nav-btn {
+  position: absolute;
+  bottom: 28px;
+  left: 32px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 1.25rem;
+  color: #000000;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.back-nav-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.07);
+}
+
+.back-nav-btn:active {
+  transform: scale(0.95);
+}
+
+/* --- Modal Box --- */
+.modal-box {
+  background-color: #eaddca;
+  border-radius: 50px;
+  padding: 52px 44px 44px;
+  width: 380px;
+  text-align: center;
+  box-shadow:
+    20px 20px 0px rgba(0, 0, 0, 0.18),
+    0 20px 60px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  animation: slideUp 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* --- Modal Icon --- */
+.modal-icon {
+  width: 72px;
+  height: 72px;
+  background-color: #2b1b12;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 22px;
+  font-size: 1.8rem;
+  box-shadow: 0 6px 20px rgba(43, 27, 18, 0.35);
+}
+
+/* --- Modal Heading --- */
+.modal-box h3 {
+  font-family: 'Times New Roman', serif;
+  font-size: 2rem;
+  color: #1a1a1b;
+  margin-bottom: 10px;
+  letter-spacing: 0.03em;
+}
+
+/* --- Modal Subtext --- */
+.modal-box p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  color: #5a3e2b;
+  font-weight: 500;
+  margin-bottom: 32px;
+}
+
+/* --- Modal Continue Button --- */
+.modal-btn {
+  width: 80%;
+  height: 60px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(135deg, #eaddca 0%, #f1f7ff 100%);
+  color: #1a1a1b;
+  font-family: 'Times New Roman', serif;
+  font-size: 1.15rem;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition: all 0.2s ease;
+}
+
+.modal-btn:hover {
+  background: linear-gradient(135deg, #f1f7ff 0%, #fff 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.15);
+}
+
+.modal-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}

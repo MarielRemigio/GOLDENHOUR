@@ -1,0 +1,160 @@
+/* --- Container --- */
+.about-page-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1px;
+}
+
+/* --- Main Card --- */
+.about-main-card {
+    background-color: #2D1B14;
+    border-radius: 1px;
+    padding: 20px;
+    width: 100%;
+    max-width: 2100px;
+    height: 90vh;
+    position: relative;
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45),
+        0 4px 16px rgba(0, 0, 0, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* --- Scroll Box --- */
+.about-scroll-box {
+    background-color: #fdf7ef;
+    border-radius: 26px;
+    height: 100%;
+    overflow-y: auto;
+    padding: 40px 44px;
+    color: #2D1B14;
+}
+
+/* Scrollbar */
+.about-scroll-box::-webkit-scrollbar { width: 7px; }
+.about-scroll-box::-webkit-scrollbar-track { background: transparent; }
+.about-scroll-box::-webkit-scrollbar-thumb {
+    background: #c4a882;
+    border-radius: 10px;
+}
+
+/* --- Sections --- */
+.about-section {
+    margin-bottom: 34px;
+}
+
+.about-section h3 {
+    font-family: 'Times New Roman', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #2D1B14;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e8d5b7;
+    display: inline-block;
+    letter-spacing: 0.02em;
+}
+
+.about-section p,
+.about-section li {
+    font-family: 'Times New Roman', serif;
+    font-size: 1rem;
+    line-height: 1.7;
+    text-align: justify;
+    color: #3d2618;
+}
+
+/* --- Offer List --- */
+.offer-list {
+    list-style: none;
+    padding: 0;
+    margin-top: 4px;
+}
+
+.offer-list li {
+    margin-bottom: 14px;
+    padding-left: 22px;
+    position: relative;
+    transition: color 0.15s;
+}
+
+.offer-list li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #c4965d;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* --- Mission Quote --- */
+.mission-quote {
+    display: block;
+    margin-top: 14px;
+    padding: 14px 20px;
+    background: #f5ece0;
+    border-left: 3px solid #c4965d;
+    border-radius: 0 8px 8px 0;
+    color: #7a4a28;
+    font-weight: 500;
+    font-style: italic;
+    line-height: 1.6;
+}
+
+/* --- Social Links --- */
+.social-links-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.social-links-grid a,
+.social-links-grid span {
+    font-family: 'Times New Roman', serif;
+    font-size: 1rem;
+    color: #3d2618;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.15s;
+}
+
+.social-links-grid a:hover { color: #c4965d; }
+
+.social-icon { vertical-align: middle; font-size: 1.15rem; }
+.social-icon.fb { color: #1877F2; }
+.social-icon.ig { color: #E4405F; }
+.social-icon.ph { color: #25D366; }
+
+/* --- Back Button --- */
+.back-icon-btn {
+    position: absolute;
+    bottom: 15px;
+    left: 10px;
+    background-color: #F5E6CA;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    color: #2D1B14;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+.back-icon-btn:hover {
+    transform: scale(1.1);
+    background-color: #ffffff;
+}
+
+.back-icon-btn:active {
+    transform: scale(0.94);
+}

@@ -1,0 +1,515 @@
+/* ── timeanddate.css ── */
+
+.time-date-wrapper {
+  padding: 28px 32px;
+  font-family: 'Inter', sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  color: #5c4630;
+}
+
+/* ── Status banner ── */
+.status-banner {
+  background: rgba(200, 155, 90, 0.15);
+  border: 0.5px solid #c89b5a;
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 0.82rem;
+  color: #9c6f2f;
+  text-align: center;
+}
+
+/* ── Edit header ── */
+.edit-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.back-icon {
+  cursor: pointer;
+  color: #b0895a;
+  font-size: 15px;
+  transition: color 0.15s;
+}
+
+.back-icon:hover { color: #e0b97a; }
+
+.edit-header h2 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9c6f2f;
+  margin: 0;
+}
+
+/* ══════════════════════════════════════
+   TOP SETTINGS — horizontal 3-col strip
+   ══════════════════════════════════════ */
+.top-settings-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: #e6d3b3;
+  border: 0.5px solid #e6d3b3;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.setting-card {
+  background: #fff7e8;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.setting-card label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #a17c4f;
+}
+
+/* ── Selects & inputs inside cards ── */
+.input-with-icon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fffaf0;
+  border: 0.5px solid #e0c79f;
+  border-radius: 8px;
+  padding: 0 12px;
+  transition: border-color 0.15s;
+}
+
+.input-with-icon:focus-within { border-color: #c89b5a; }
+
+.input-with-icon input,
+.input-with-icon select,
+.input-with-icon .full-select {
+  background: transparent;
+  border: none;
+  outline: none;
+  width: 100%;
+  padding: 9px 4px;
+  font-size: 0.84rem;
+  color: #6b4f2c;
+  cursor: pointer;
+}
+
+.input-with-icon select option,
+.input-with-icon .full-select option { background: #fff7e8; }
+
+.input-with-icon svg {
+  color: #b0895a;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════
+   AM/PM SELECT (TimeSelect component)
+   ══════════════════════════════════════ */
+.ampm-select-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fffaf0;
+  border: 0.5px solid #e0c79f;
+  border-radius: 8px;
+  padding: 0 10px;
+  transition: border-color 0.15s;
+}
+
+.ampm-select-wrapper:focus-within { border-color: #c89b5a; }
+
+.ampm-select-wrapper.short { width: 130px; }
+.ampm-select-wrapper.small { width: 120px; }
+
+.ampm-select {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 8px 4px;
+  font-size: 0.82rem;
+  color: #6b4f2c;
+  cursor: pointer;
+  width: 100%;
+}
+
+.ampm-select option { background: #fff7e8; }
+
+.ampm-icon {
+  color: #b0895a;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+/* ══════════════════════════════════════
+   MAIN GRID
+   ══════════════════════════════════════ */
+.main-config-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* ── Config section ── */
+.config-section {
+  background: #fff7e8;
+  border: 0.5px solid #e0c79f;
+  border-radius: 14px;
+  padding: 22px 22px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.config-section h3 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #9c6f2f;
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 0.5px solid #e0c79f;
+}
+
+/* ── Form group ── */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #a17c4f;
+}
+
+.full-input {
+  width: 100%;
+  background: #fffaf0;
+  border: 0.5px solid #e0c79f;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.84rem;
+  color: #6b4f2c;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.full-input:focus { border-color: #c89b5a; }
+.full-input::placeholder { color: #c2a57a; }
+
+/* date input icon color fix */
+.full-input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.6) sepia(1) saturate(0.6);
+  cursor: pointer;
+}
+
+/* ── Time input row ── */
+.time-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.time-input-row span {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #a17c4f;
+}
+
+/* ── Time range row ── */
+.time-range-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.time-range-row label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #a17c4f;
+}
+
+.time-range-row span {
+  color: #c2a57a;
+  font-size: 0.8rem;
+}
+
+/* ── Checkbox row ── */
+.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+  accent-color: #c89b5a;
+  cursor: pointer;
+}
+
+.checkbox-row label {
+  font-size: 0.78rem;
+  color: #7a5a3a;
+  cursor: pointer;
+}
+
+/* ══════════════════════════════════════
+   LIST CONTAINER
+   ══════════════════════════════════════ */
+.list-container {
+  background: #fffaf0;
+  border-radius: 10px;
+  padding: 14px;
+  border: 0.5px solid #e0c79f;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.list-container h4 {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #a17c4f;
+  margin: 0 0 6px;
+}
+
+.empty-note {
+  font-size: 0.78rem;
+  color: #c2a57a;
+  text-align: center;
+  padding: 12px 0;
+}
+
+/* ── List items ── */
+.list-item,
+.unavailable-item {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 0.5px solid #e0c79f;
+  font-size: 0.8rem;
+  color: #6b4f2c;
+  transition: border-color 0.15s;
+}
+
+.list-item:hover,
+.unavailable-item:hover { border-color: #c89b5a; }
+
+.slot-label {
+  flex: 1;
+  font-size: 0.82rem;
+  color: #6b4f2c;
+}
+
+.list-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.u-info {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.u-date   { font-weight: 600; font-size: 0.8rem; color: #6b4f2c; }
+.u-time   { font-size: 0.78rem; color: #a17c4f; }
+.u-reason { font-size: 0.74rem; color: #c2a57a; font-style: italic; }
+
+/* ── Edit row ── */
+.edit-row { gap: 6px; flex-wrap: wrap; }
+
+/* ══════════════════════════════════════
+   BUTTONS
+   ══════════════════════════════════════ */
+
+/* Ghost amber — primary action */
+.btn-small-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 13px;
+  background: transparent;
+  border: 0.5px solid #c89b5a;
+  border-radius: 7px;
+  color: #9c6f2f;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, transform 0.1s;
+}
+
+.btn-small-add:hover {
+  background: rgba(200, 155, 90, 0.15);
+  transform: translateY(-1px);
+}
+
+.btn-small-add:active { transform: scale(0.97); }
+
+.btn-small-add.bottom-right {
+  display: flex;
+  margin-top: 6px;
+  margin-left: auto;
+}
+
+/* Ghost cancel */
+.btn-cancel {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  background: transparent;
+  border: 0.5px solid #e0c79f;
+  border-radius: 7px;
+  color: #a17c4f;
+  font-size: 0.72rem;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.btn-cancel:hover { border-color: #c89b5a; color: #9c6f2f; }
+
+/* Edit inline */
+.btn-edit-inline {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 4px;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+  margin-right: 20px;
+}
+
+.btn-edit-inline:hover { opacity: 1; }
+
+/* Delete icon */
+.delete-icon {
+  color: #a94442;
+  cursor: pointer;
+  font-size: 12px;
+  flex-shrink: 0;
+  transition: color 0.15s;
+}
+
+.delete-icon:hover { color: #d66; }
+
+/* Save main */
+.btn-save-main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 40px;
+  background: #c89b5a;
+  border: none;
+  border-radius: 9px;
+  color: #fffaf0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.18s, transform 0.12s;
+}
+
+.btn-save-main:hover  { opacity: 0.85; transform: translateY(-1px); }
+.btn-save-main:active { transform: scale(0.98); }
+
+/* ══════════════════════════════════════
+   BOTTOM CONTROLS
+   ══════════════════════════════════════ */
+.bottom-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: #fff7e8;
+  border: 0.5px solid #e0c79f;
+  border-radius: 12px;
+}
+
+.toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.switch-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  color: #7a5a3a;
+}
+
+/* ── Toggle switch ── */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.switch input { opacity: 0; width: 0; height: 0; }
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background: #f3e4c8;
+  border: 0.5px solid #e0c79f;
+  border-radius: 34px;
+  transition: 0.2s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 13px;
+  width: 13px;
+  left: 3px;
+  bottom: 2px;
+  background: #c2a57a;
+  border-radius: 50%;
+  transition: 0.2s;
+}
+
+input:checked + .slider {
+  background: rgba(200, 155, 90, 0.25);
+  border-color: #c89b5a;
+}
+
+input:checked + .slider:before {
+  background: #c89b5a;
+  transform: translateX(17px);
+}
